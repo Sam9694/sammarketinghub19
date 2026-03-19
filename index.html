@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam Marketing Hub — Email Marketing Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0E0E0C;
+    --off-white: #F5F3EE;
+    --cream: #EAE7DF;
+    --accent: #C8FF57;
+    --accent-dark: #9ECC30;
+    --muted: #7A7870;
+    --border: rgba(14,14,12,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: var(--off-white);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 0.875rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--black); }
+  .nav-cta {
+    background: var(--black); color: var(--off-white);
+    font-family: 'DM Sans', sans-serif; font-size: 0.875rem;
+    padding: 0.6rem 1.25rem; border-radius: 100px;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #2a2a28; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem 5rem 4rem;
+    border-right: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent); color: var(--black);
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.4rem 0.9rem; border-radius: 100px;
+    margin-bottom: 2rem; width: fit-content;
+  }
+  .hero-badge span { width: 6px; height: 6px; background: var(--black); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.75rem;
+  }
+  .hero-title em { font-style: normal; color: var(--muted); }
+  .hero-desc {
+    font-size: 1.05rem; line-height: 1.75; color: #3a3a38;
+    max-width: 480px; margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--black); color: var(--off-white);
+    padding: 0.85rem 2rem; border-radius: 100px;
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn-primary:hover { background: #2a2a28; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--black);
+    padding: 0.85rem 2rem; border-radius: 100px; border: 1px solid var(--border);
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: var(--cream); }
+
+  .hero-right {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 3rem;
+    background: var(--cream);
+  }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .stat-cell { background: var(--cream); padding: 2rem 1.75rem; }
+  .stat-cell:hover { background: var(--off-white); }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.3rem; }
+  .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .accent-num { color: #3a6e20; }
+
+  .hero-tools { margin-top: 2.5rem; }
+  .tools-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 1rem; }
+  .tools-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tool-tag {
+    background: var(--off-white); border: 1px solid var(--border);
+    font-size: 0.8rem; padding: 0.35rem 0.85rem; border-radius: 100px; color: #3a3a38;
+  }
+
+  /* SECTION BASE */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--muted); }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+  }
+
+  /* WHAT I DO */
+  .services { background: var(--black); color: var(--off-white); }
+  .services .section-label { color: rgba(245,243,238,0.4); }
+  .services .section-label::after { background: rgba(245,243,238,0.4); }
+  .services .section-title { color: var(--off-white); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(245,243,238,0.08); margin-top: 4rem; border: 1px solid rgba(245,243,238,0.08); border-radius: 16px; overflow: hidden; }
+  .service-card { background: var(--black); padding: 2.5rem 2rem; transition: background 0.2s; }
+  .service-card:hover { background: #1a1a18; }
+  .service-num { font-family: 'Syne', sans-serif; font-size: 0.75rem; color: var(--accent); font-weight: 700; letter-spacing: 0.1em; margin-bottom: 1.5rem; }
+  .service-name { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.85rem; color: var(--off-white); }
+  .service-desc { font-size: 0.875rem; line-height: 1.7; color: rgba(245,243,238,0.55); font-weight: 300; }
+
+  /* EXPERIENCE */
+  .experience { border-bottom: 1px solid var(--border); }
+  .exp-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; margin-top: 4rem; }
+  .exp-sidebar { }
+  .exp-intro { font-size: 1rem; line-height: 1.75; color: #3a3a38; font-weight: 300; }
+  .exp-list { display: flex; flex-direction: column; gap: 2rem; }
+  .exp-item { padding: 2rem; border: 1px solid var(--border); border-radius: 16px; transition: border-color 0.2s, background 0.2s; }
+  .exp-item:hover { border-color: rgba(14,14,12,0.25); background: var(--cream); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem; }
+  .exp-role { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; }
+  .exp-period { font-size: 0.78rem; color: var(--muted); background: var(--cream); padding: 0.25rem 0.75rem; border-radius: 100px; }
+  .exp-company { font-size: 0.875rem; color: var(--muted); margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .exp-bullets li { font-size: 0.875rem; line-height: 1.65; color: #3a3a38; padding-left: 1rem; position: relative; font-weight: 300; }
+  .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--muted); }
+  .exp-result { margin-top: 1.25rem; padding: 1rem; background: #f0f5e8; border-radius: 10px; border: 1px solid #d4e8a0; }
+  .exp-result-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #5a7a2a; font-weight: 500; margin-bottom: 0.35rem; }
+  .exp-result-text { font-size: 0.85rem; color: #3a5a18; font-weight: 500; }
+
+  /* BRANDS */
+  .brands { background: var(--cream); }
+  .brands-title-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; }
+  .brands-desc { max-width: 480px; font-size: 1rem; line-height: 1.75; color: #3a3a38; font-weight: 300; margin-top: 2rem; }
+  .brands-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 3rem; }
+  .brand-pill {
+    background: var(--off-white); border: 1px solid var(--border);
+    padding: 0.6rem 1.25rem; border-radius: 100px;
+    font-size: 0.875rem; font-weight: 500; color: #3a3a38;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .brand-pill:hover { background: var(--black); color: var(--off-white); border-color: var(--black); }
+  .industry-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .industry-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 0.3rem 0.75rem; border: 1px dashed var(--border); border-radius: 100px; }
+
+  /* CONTACT */
+  .contact { background: var(--black); color: var(--off-white); text-align: center; }
+  .contact .section-label { color: rgba(245,243,238,0.4); justify-content: center; }
+  .contact .section-label::after { display: none; }
+  .contact .section-title { color: var(--off-white); margin: 0 auto 1.5rem; max-width: 700px; }
+  .contact-sub { font-size: 1rem; color: rgba(245,243,238,0.55); font-weight: 300; line-height: 1.75; max-width: 520px; margin: 0 auto 3rem; }
+  .contact-email {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--accent); color: var(--black);
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    padding: 1rem 2rem; border-radius: 100px; text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .contact-email:hover { background: var(--accent-dark); transform: translateY(-2px); }
+  .contact-divider { margin: 3rem auto; width: 1px; height: 40px; background: rgba(245,243,238,0.15); }
+  .contact-note { font-size: 0.8rem; color: rgba(245,243,238,0.35); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; color: var(--muted); flex-wrap: wrap; gap: 1rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 4rem 1.5rem 3rem; border-right: none; border-bottom: 1px solid var(--border); }
+    .hero-right { padding: 3rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .exp-layout { grid-template-columns: 1fr; gap: 2rem; }
+    footer { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sam Marketing Hub</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#experience">Experience</a>
+    <a href="#brands">Brands</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:sammarketinghub@gmail.com" class="nav-cta">Work with me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0;">
+  <div class="hero-left">
+    <div class="hero-badge"><span></span> Available for new projects</div>
+    <h1 class="hero-title">
+      Email that<br>
+      <em>drives revenue,</em><br>
+      not just opens.
+    </h1>
+    <p class="hero-desc">
+      I'm an Email & SMS Marketing Specialist with 4+ years helping DTC eCommerce brands generate 25–40%+ of their total store revenue through Klaviyo. Strategy, execution, flows — end to end.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Let's work together</a>
+      <a href="https://drive.google.com/drive/folders/1hhWtus9FJh-qypmNp225qBbq7sVmgIr_" target="_blank" class="btn-secondary">View portfolio →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-cell">
+        <div class="stat-num accent-num">4+</div>
+        <div class="stat-label">Years experience</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num accent-num">25–40%</div>
+        <div class="stat-label">Revenue from email</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num accent-num">30+</div>
+        <div class="stat-label">Brands managed</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num accent-num">$8M+</div>
+        <div class="stat-label">Revenue driven from email</div>
+      </div>
+    </div>
+    <div class="hero-tools">
+      <div class="tools-label">Tools & Platforms</div>
+      <div class="tools-list">
+        <span class="tool-tag">Klaviyo</span>
+        <span class="tool-tag">Postscript</span>
+        <span class="tool-tag">Attentive</span>
+        <span class="tool-tag">Shopify</span>
+        <span class="tool-tag">Triple Whale</span>
+        <span class="tool-tag">GA4</span>
+        <span class="tool-tag">Figma</span>
+        <span class="tool-tag">ClickUp</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section id="services" class="services">
+  <div class="section-label">What I do</div>
+  <h2 class="section-title">Full-stack email<br>& SMS execution.</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Flow Buildout & Optimization</div>
+      <div class="service-desc">Welcome series, abandoned cart, browse abandonment, post-purchase, winback — built to convert and continuously optimized for revenue.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Campaign Planning & Execution</div>
+      <div class="service-desc">Weekly campaign calendars built around seasonal moments, product launches, restocks, and science-driven content that actually drives clicks.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">SMS Marketing</div>
+      <div class="service-desc">SMS strategy and execution across Postscript, Attentive, and Yotpo. Integrated with email for a seamless retention experience.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-name">Segmentation & Deliverability</div>
+      <div class="service-desc">Smart list segmentation, list hygiene, and deliverability best practices to make sure your emails land in the inbox, not spam.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-name">A/B Testing & Reporting</div>
+      <div class="service-desc">Structured A/B testing across subject lines, CTAs, layouts, and send times. Monthly performance reports focused on RPR, CTR, and revenue attribution.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-name">Design Direction & QA</div>
+      <div class="service-desc">Creative direction for email design in Figma and Canva. QA before every send so nothing goes out broken or off-brand.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">4+ years. Two agencies.<br>Dozens of brands.</h2>
+  <div class="exp-layout">
+    <div class="exp-sidebar">
+      <p class="exp-intro">I've spent my career inside email marketing agencies, managing 30+ DTC brands simultaneously across supplements, skincare, apparel, wellness, and more. I've driven over $8M in revenue from email across my career — and I know how to move fast, stay organized, and deliver results across a portfolio.</p>
+    </div>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Email Marketing Specialist</div>
+          <div class="exp-period">Jul 2024 – Present</div>
+        </div>
+        <div class="exp-company">Rev Scale Marketing Agency</div>
+        <ul class="exp-bullets">
+          <li>Led email strategy and execution for multiple eCommerce brands simultaneously</li>
+          <li>Built, optimized, and scaled all core Klaviyo flows per client account</li>
+          <li>Owned A/B testing roadmaps focused on RPR, CTR, and deliverability</li>
+          <li>Collaborated with designers and copywriters providing creative direction and QA</li>
+          <li>Delivered performance reports with actionable optimization recommendations</li>
+        </ul>
+        <div class="exp-result">
+          <div class="exp-result-label">Key Result</div>
+          <div class="exp-result-text">Helped brands achieve 25–40%+ revenue contribution from email. Worked with high-revenue brands doing $1M+/month.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Email Marketing Specialist</div>
+          <div class="exp-period">Jan 2023 – Feb 2024</div>
+        </div>
+        <div class="exp-company">Bravo Enterprises Co. Agency</div>
+        <ul class="exp-bullets">
+          <li>Managed email marketing strategy across brands in supplements, apparel, jewelry, gifting, and lifestyle</li>
+          <li>Planned monthly campaign calendars and executed weekly sends in Klaviyo</li>
+          <li>Improved account structure, segmentation, and reporting across the portfolio</li>
+        </ul>
+        <div class="exp-result">
+          <div class="exp-result-label">Key Result</div>
+          <div class="exp-result-text">Consistently drove 20–30%+ of total store revenue from email across client accounts.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Email Marketing Specialist — In-House</div>
+          <div class="exp-period">Jan 2022 – Jan 2023</div>
+        </div>
+        <div class="exp-company">Cosmic Cell Foods & Nouvo Body Skincare</div>
+        <ul class="exp-bullets">
+          <li>Owned full Klaviyo strategy and execution for two early-stage DTC brands</li>
+          <li>Built and optimized core lifecycle flows end-to-end</li>
+          <li>Ran A/B testing across subject lines, layouts, CTAs, and send times</li>
+          <li>Managed SMS campaigns via Yotpo and maintained list hygiene</li>
+        </ul>
+        <div class="exp-result">
+          <div class="exp-result-label">Key Result</div>
+          <div class="exp-result-text">Generated 25–30%+ of total store revenue from email for brands doing $50K–$100K/month.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands" class="brands">
+  <div class="brands-title-row">
+    <div>
+      <div class="section-label">Brands</div>
+      <h2 class="section-title">Brands I've worked with</h2>
+    </div>
+  </div>
+  <p class="brands-desc">Across two agency roles I've managed email marketing for a wide range of DTC brands — from early-stage to $100K+/month — spanning multiple industries.</p>
+  <div class="brands-grid">
+    <div class="brand-pill">Eat Jacob</div>
+    <div class="brand-pill">Oaktiv</div>
+    <div class="brand-pill">Nordic Sauna</div>
+    <div class="brand-pill">Fling</div>
+    <div class="brand-pill">Kinkistry</div>
+    <div class="brand-pill">Loft & Ivy</div>
+    <div class="brand-pill">Masa Chips</div>
+    <div class="brand-pill">Nathan & Sons</div>
+    <div class="brand-pill">Strong Size</div>
+    <div class="brand-pill">FabuLove</div>
+    <div class="brand-pill">Mama Bear Oasis</div>
+    <div class="brand-pill">Cosmic Cell Foods</div>
+    <div class="brand-pill">Nouvo Body Skincare</div>
+    <div class="brand-pill">Amla Green</div>
+  </div>
+  <div class="industry-tags">
+    <span class="industry-tag">Supplements</span>
+    <span class="industry-tag">Skincare</span>
+    <span class="industry-tag">Apparel</span>
+    <span class="industry-tag">Jewelry</span>
+    <span class="industry-tag">Wellness</span>
+    <span class="industry-tag">Lifestyle</span>
+    <span class="industry-tag">Gifting</span>
+    <span class="industry-tag">Food & Beverage</span>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="padding: 6rem 4rem; border-bottom: 1px solid var(--border);">
+  <div class="section-label">Portfolio</div>
+  <h2 class="section-title">Results in the wild.</h2>
+  <p style="font-size: 1rem; line-height: 1.75; color: #3a3a38; font-weight: 300; max-width: 520px; margin-top: 1.5rem; margin-bottom: 3rem;">Real dashboards, real revenue. Here's a look at the Klaviyo analytics, flow performance, and campaign results from brands I've worked with.</p>
+
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;">
+    <div style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--cream); aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; color: var(--muted); font-size: 0.85rem;">
+      <div style="width: 40px; height: 40px; border: 1.5px dashed var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">+</div>
+      Screenshot 1
+    </div>
+    <div style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--cream); aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; color: var(--muted); font-size: 0.85rem;">
+      <div style="width: 40px; height: 40px; border: 1.5px dashed var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">+</div>
+      Screenshot 2
+    </div>
+    <div style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--cream); aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; color: var(--muted); font-size: 0.85rem;">
+      <div style="width: 40px; height: 40px; border: 1.5px dashed var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">+</div>
+      Screenshot 3
+    </div>
+    <div style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--cream); aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; color: var(--muted); font-size: 0.85rem;">
+      <div style="width: 40px; height: 40px; border: 1.5px dashed var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">+</div>
+      Screenshot 4
+    </div>
+    <div style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--cream); aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; color: var(--muted); font-size: 0.85rem;">
+      <div style="width: 40px; height: 40px; border: 1.5px dashed var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">+</div>
+      Screenshot 5
+    </div>
+    <div style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--cream); aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; color: var(--muted); font-size: 0.85rem;">
+      <div style="width: 40px; height: 40px; border: 1.5px dashed var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">+</div>
+      Screenshot 6
+    </div>
+  </div>
+
+  <div style="margin-top: 2rem; text-align: center;">
+    <a href="https://drive.google.com/drive/folders/1hhWtus9FJh-qypmNp225qBbq7sVmgIr_" target="_blank" class="btn-secondary" style="display: inline-block;">View full portfolio on Google Drive →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Ready to turn your email into a real revenue channel?</h2>
+  <p class="contact-sub">Whether you're building from scratch or optimizing an existing program, let's talk about what's possible for your brand.</p>
+  <a href="mailto:sammarketinghub@gmail.com" class="contact-email">sammarketinghub@gmail.com →</a>
+  <div class="contact-divider"></div>
+  <p class="contact-note">100% Remote &nbsp;·&nbsp; Available for EST & PST time zones &nbsp;·&nbsp; Open to agency & brand-side roles</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 Sam Marketing Hub</div>
+  <div>
+    <a href="https://drive.google.com/drive/folders/1hhWtus9FJh-qyp
